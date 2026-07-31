@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibha Chippala Satish — Marketing Data Analyst &amp; CRM Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12151C;
+    --ink-2:#191D26;
+    --ink-3:#20242F;
+    --paper:#ECE9E2;
+    --paper-dim:#B9B6AD;
+    --amber:#E8A33D;
+    --teal:#4FB0A5;
+    --coral:#E6614F;
+    --slate:#8B93A3;
+    --line:rgba(236,233,226,0.12);
+    --line-strong:rgba(236,233,226,0.22);
+    --mono:'IBM Plex Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .eyebrow::before{
+    content:'>_';
+    color:var(--amber);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:120px 0 96px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero::after{
+    content:'';
+    position:absolute;
+    top:-30%;
+    right:-10%;
+    width:520px;
+    height:520px;
+    background:radial-gradient(circle, rgba(232,163,61,0.09) 0%, rgba(232,163,61,0) 70%);
+    pointer-events:none;
+  }
+
+  .hero-headline{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(38px, 6vw, 68px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin:22px 0 24px;
+    max-width:780px;
+  }
+
+  .hero-headline .accent{color:var(--amber);}
+
+  .hero-sub{
+    font-size:18px;
+    color:var(--paper-dim);
+    max-width:560px;
+    margin-bottom:8px;
+  }
+
+  .hero-tools{
+    margin-top:28px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate);
+  }
+
+  .hero-tools span{color:var(--paper-dim);}
+
+  /* ---------- KPI STRIP ---------- */
+  .kpi-strip{
+    border-bottom:1px solid var(--line);
+    padding:0;
+  }
+
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+
+  .kpi-tile{
+    padding:36px 28px;
+    border-left:1px solid var(--line);
+  }
+
+  .kpi-tile:first-child{border-left:none;}
+
+  .kpi-number{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(26px, 3vw, 34px);
+    color:var(--amber);
+    display:block;
+  }
+
+  .kpi-tile:nth-child(even) .kpi-number{color:var(--teal);}
+
+  .kpi-label{
+    font-size:13px;
+    color:var(--paper-dim);
+    margin-top:6px;
+    line-height:1.4;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{
+    padding:88px 0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .section-head{
+    margin-bottom:48px;
+  }
+
+  .section-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(26px, 3vw, 34px);
+    margin-top:14px;
+  }
+
+  .section-desc{
+    color:var(--paper-dim);
+    max-width:600px;
+    margin-top:12px;
+    font-size:15.5px;
+  }
+
+  /* ---------- PIPELINE (signature) ---------- */
+  .pipeline-track{
+    display:flex;
+    align-items:stretch;
+    gap:0;
+  }
+
+  .pipeline-node{
+    flex:1;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:26px 22px;
+    cursor:pointer;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    text-align:left;
+  }
+
+  .pipeline-node:hover{
+    transform:translateY(-4px);
+    border-color:var(--line-strong);
+    background:var(--ink-3);
+  }
+
+  .pipeline-node.active{
+    border-color:var(--amber);
+    background:var(--ink-3);
+  }
+
+  .pipeline-node-index{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+    letter-spacing:0.08em;
+  }
+
+  .pipeline-node.active .pipeline-node-index{color:var(--amber);}
+
+  .pipeline-node-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    margin-top:10px;
+  }
+
+  .pipeline-node-channel{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--teal);
+    margin-top:8px;
+  }
+
+  .flow-connector{
+    flex:0 0 56px;
+    align-self:center;
+    height:2px;
+    background-image:repeating-linear-gradient(to right, var(--amber) 0 6px, transparent 6px 14px);
+    background-size:200% 100%;
+    animation:flowX 1.1s linear infinite;
+  }
+
+  @keyframes flowX{
+    from{background-position:0 0;}
+    to{background-position:-28px 0;}
+  }
+
+  /* ---------- CASE DETAIL ---------- */
+  .case-detail{
+    margin-top:32px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:36px;
+  }
+
+  .case-panel{display:none;}
+  .case-panel.active{display:block; animation:fadeIn .25s ease;}
+
+  @keyframes fadeIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .case-row{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:20px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+  }
+
+  .case-row:first-child{border-top:none; padding-top:0;}
+
+  .case-key{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    padding-top:2px;
+  }
+
+  .case-value{font-size:15.5px; color:var(--paper);}
+
+  .case-value.result{
+    color:var(--amber);
+  }
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+
+  .chip{
+    font-family:var(--mono);
+    font-size:12px;
+    padding:5px 11px;
+    border:1px solid var(--line-strong);
+    border-radius:100px;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- TRACK RECORD TABLE ---------- */
+  .track-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+  }
+
+  .track-table th{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    text-align:left;
+    padding:0 0 14px;
+    border-bottom:1px solid var(--line-strong);
+  }
+
+  .track-table td{
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+
+  .track-table td:first-child{
+    font-family:var(--mono);
+    font-weight:600;
+    color:var(--amber);
+    white-space:nowrap;
+    padding-right:20px;
+  }
+
+  .track-table td:nth-child(2){
+    font-family:var(--mono);
+    color:var(--teal);
+    white-space:nowrap;
+    padding-right:20px;
+  }
+
+  .track-table tr:last-child td{border-bottom:none;}
+
+  /* ---------- STACK ---------- */
+  .stack-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  .stack-chip{
+    font-family:var(--mono);
+    font-size:13.5px;
+    padding:10px 18px;
+    border:1px solid var(--line-strong);
+    border-radius:8px;
+    color:var(--paper);
+    transition:border-color .15s ease, color .15s ease;
+  }
+
+  .stack-chip:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* ---------- ABOUT / CONTACT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:56px;
+  }
+
+  .about-text p{color:var(--paper-dim); margin-bottom:14px; font-size:15.5px;}
+  .about-text strong{color:var(--paper);}
+
+  .contact-card{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:28px;
+    align-self:start;
+  }
+
+  .contact-label{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:6px;
+  }
+
+  .contact-link{
+    display:block;
+    font-size:15px;
+    padding:12px 0;
+    border-top:1px solid var(--line);
+    text-decoration:none;
+    color:var(--paper);
+    transition:color .15s ease;
+  }
+
+  .contact-link:first-of-type{border-top:none;}
+  .contact-link:hover{color:var(--amber);}
+
+  footer{
+    padding:36px 0;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .kpi-tile:nth-child(3){border-left:none;}
+    .kpi-tile:nth-child(1),.kpi-tile:nth-child(2),.kpi-tile:nth-child(3),.kpi-tile:nth-child(4){border-top:1px solid var(--line);}
+    .kpi-tile:nth-child(1),.kpi-tile:nth-child(2){border-top:none;}
+
+    .pipeline-track{flex-direction:column;}
+    .flow-connector{
+      flex:0 0 32px;
+      width:2px;
+      height:32px;
+      align-self:center;
+      background-image:repeating-linear-gradient(to bottom, var(--amber) 0 6px, transparent 6px 14px);
+      background-size:100% 200%;
+      animation:flowY 1.1s linear infinite;
+    }
+    @keyframes flowY{from{background-position:0 0;} to{background-position:0 -28px;}}
+
+    .about-grid{grid-template-columns:1fr;}
+    .case-row{grid-template-columns:1fr; gap:6px;}
+  }
+
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    .hero{padding:88px 0 64px;}
+    .kpi-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .flow-connector{animation:none;}
+    html{scroll-behavior:auto;}
+    .case-panel.active{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow" id="typeTarget">MARKETING DATA ANALYST · CAMPAIGN OPERATIONS</span>
+    <h1 class="hero-headline">I turn campaign data<br>into <span class="accent">decisions.</span></h1>
+    <p class="hero-sub">5+ years across marketing analytics, CRM strategy, and campaign operations — working in SQL, Python, and Tableau to turn ad server and CRM data into KPI insights that move retention, CTR, and revenue.</p>
+    <p class="hero-tools"><span>Currently:</span> Digital Campaign Operations Analyst, Tiltedge Solutions · MBA, NYIT</p>
+  </div>
+</header>
+
+<section class="kpi-strip">
+  <div class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <span class="kpi-number" data-target="99.8" data-suffix="%">0%</span>
+        <div class="kpi-label">trafficking accuracy across 30+ live programs</div>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-number" data-target="28" data-suffix="%">0%</span>
+        <div class="kpi-label">lift in campaign-attributed outcomes via Tableau reporting</div>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-number" data-target="35" data-suffix="%">0%</span>
+        <div class="kpi-label">faster cross-team turnaround from process redesign</div>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-number" data-target="0" data-prefix="12%→" data-suffix="">0</span>
+        <div class="kpi-label">recurring defect rate, driven to zero in 60 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pipeline">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Lifecycle Case Studies</span>
+      <h2 class="section-title">The CRM lifecycle, end to end</h2>
+      <p class="section-desc">Three campaigns spanning the customer lifecycle — from winning back dormant accounts to getting new users to their first "aha" moment. Click a stage to see the approach.</p>
+    </div>
+
+    <div class="pipeline-track">
+      <button class="pipeline-node active" data-case="0">
+        <div class="pipeline-node-index">STAGE 01 · REACTIVATION</div>
+        <div class="pipeline-node-title">B2B Email Reactivation</div>
+        <div class="pipeline-node-channel">Salesforce · HubSpot · SQL</div>
+      </button>
+      <div class="flow-connector"></div>
+      <button class="pipeline-node" data-case="1">
+        <div class="pipeline-node-index">STAGE 02 · RE-ENGAGEMENT</div>
+        <div class="pipeline-node-title">SMS Re-engagement</div>
+        <div class="pipeline-node-channel">HubSpot · Eloqua · Segmentation</div>
+      </button>
+      <div class="flow-connector"></div>
+      <button class="pipeline-node" data-case="2">
+        <div class="pipeline-node-index">STAGE 03 · ACTIVATION</div>
+        <div class="pipeline-node-title">Onboarding Push Notifications</div>
+        <div class="pipeline-node-channel">SQL · Funnel Analysis · Tableau</div>
+      </button>
+    </div>
+
+    <div class="case-detail">
+      <div class="case-panel active" data-panel="0">
+        <div class="case-row">
+          <div class="case-key">Objective</div>
+          <div class="case-value">Win back dormant B2B accounts that had gone quiet in the CRM pipeline before they churned entirely.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Approach</div>
+          <div class="case-value">Queried Salesforce and HubSpot contact/engagement data in SQL to segment dormant accounts by last-touch recency and account value, then built a tiered re-engagement email sequence with content that varied by segment and tested subject lines and send cadence.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Tools</div>
+          <div class="case-value"><div class="chip-row"><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">SQL</span><span class="chip">A/B Testing</span></div></div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Result</div>
+          <div class="case-value result">Reactivated 21% of dormant accounts and recovered $175K in sales pipeline opportunities.</div>
+        </div>
+      </div>
+
+      <div class="case-panel" data-panel="1">
+        <div class="case-row">
+          <div class="case-key">Objective</div>
+          <div class="case-value">Recover engagement from subscribers whose email response had gone cold, before they dropped out of the lifecycle entirely.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Approach</div>
+          <div class="case-value">Layered SMS into the lifecycle for subscribers with declining email engagement scores, built trigger logic off inactivity thresholds, and coordinated opt-in and compliance requirements across the email and SMS channels.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Tools</div>
+          <div class="case-value"><div class="chip-row"><span class="chip">HubSpot</span><span class="chip">Eloqua</span><span class="chip">Segmentation Logic</span><span class="chip">Compliance Review</span></div></div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Result</div>
+          <div class="case-value result">Add your response/opt-in metric here — even a directional number ("X% of lapsed subscribers re-engaged") beats a qualitative claim.</div>
+        </div>
+      </div>
+
+      <div class="case-panel" data-panel="2">
+        <div class="case-row">
+          <div class="case-key">Objective</div>
+          <div class="case-value">Improve early-lifecycle activation so new users reached their first meaningful action faster.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Approach</div>
+          <div class="case-value">Mapped the onboarding journey into trigger-based push notification touchpoints, used SQL to analyze where users dropped off in the activation funnel, and iterated messaging and timing against that funnel data.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Tools</div>
+          <div class="case-value"><div class="chip-row"><span class="chip">SQL</span><span class="chip">Funnel Analysis</span><span class="chip">Push Platform</span><span class="chip">Tableau</span></div></div>
+        </div>
+        <div class="case-row">
+          <div class="case-key">Result</div>
+          <div class="case-value result">Add your activation lift metric here — e.g. "X% increase in Day-1 activation" or drop-off reduction.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="track-record">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Operations &amp; Analytics Record</span>
+      <h2 class="section-title">Where the data-driven process shows up</h2>
+      <p class="section-desc">Campaign operations metrics behind the analytics — the execution layer that makes the reporting trustworthy.</p>
+    </div>
+
+    <table class="track-table">
+      <thead>
+        <tr><th>Metric</th><th>Program</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>99.8%</td>
+          <td>Tiltedge Solutions</td>
+          <td>Trafficking accuracy sustained across 30+ B2B digital programs via a self-built pre-launch QA framework.</td>
+        </tr>
+        <tr>
+          <td>12% → 0%</td>
+          <td>Tiltedge Solutions</td>
+          <td>Recurring display-campaign defect rate, fully resolved within 60 days after root-cause data analysis.</td>
+        </tr>
+        <tr>
+          <td>35%</td>
+          <td>Tiltedge Solutions</td>
+          <td>Faster Sales-to-Ops turnaround from standardized briefing templates and handoff process redesign.</td>
+        </tr>
+        <tr>
+          <td>28%</td>
+          <td>Tiltedge Solutions</td>
+          <td>Improvement in campaign-attributed outcomes, surfaced through Tableau delivery-accuracy reporting.</td>
+        </tr>
+        <tr>
+          <td>18%</td>
+          <td>Verizon</td>
+          <td>CTR lift across an 8-person campaign team from Tableau-driven KPI dashboards and optimization calls.</td>
+        </tr>
+        <tr>
+          <td>22%</td>
+          <td>Verizon</td>
+          <td>Reduction in delivery discrepancies through tighter reporting and QA across campaign formats.</td>
+        </tr>
+        <tr>
+          <td>40%</td>
+          <td>NYIT</td>
+          <td>Cut in manual QA time after identifying delivery discrepancies in Tableau and Google Analytics data.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Stack</span>
+      <h2 class="section-title">Systems I work in daily</h2>
+    </div>
+    <div class="stack-grid">
+      <span class="stack-chip">Salesforce</span>
+      <span class="stack-chip">HubSpot</span>
+      <span class="stack-chip">Eloqua</span>
+      <span class="stack-chip">SQL</span>
+      <span class="stack-chip">Python</span>
+      <span class="stack-chip">Tableau</span>
+      <span class="stack-chip">Power BI</span>
+      <span class="stack-chip">Excel</span>
+      <span class="stack-chip">GAM 360</span>
+      <span class="stack-chip">FreeWheel</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" style="border-bottom:none;">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title" style="margin-bottom:18px;">Analyst by data, operator by experience</h2>
+      <p>I manage end-to-end execution across 30+ B2B digital marketing programs at Tiltedge Solutions, but the work that actually moves the needle happens in the data: querying CRM and ad server data in SQL, building Tableau reporting that stakeholders act on, and catching the pattern behind a problem before it becomes a bigger one.</p>
+      <p>I hold an <strong>MBA from New York Institute of Technology</strong> and built my analytical foundation across marketing analytics roles in both the US and India — which means I read campaign data the way an analyst does, and understand delivery the way an operator does.</p>
+      <p>Currently exploring <strong>Marketing Data Analyst, Marketing Analyst, Campaign Analyst,</strong> and <strong>Strategy Associate</strong> roles where data drives the marketing decision, not just reports on it after the fact.</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-label">Get in touch</div>
+      <a class="contact-link" href="mailto:vibhachippalasatish@gmail.com">vibhachippalasatish@gmail.com</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/vibhachippala-satish-638b2679" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">VIBHA CHIPPALA SATISH — MARKETING DATA ANALYST · CAMPAIGN OPERATIONS</div>
+</footer>
+
+<script>
+  // Typewriter for eyebrow
+  (function(){
+    var el = document.getElementById('typeTarget');
+    var full = el.textContent;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.textContent = '';
+    var i = 0;
+    function tick(){
+      if (i <= full.length){
+        el.textContent = full.slice(0, i);
+        i++;
+        setTimeout(tick, 18);
+      }
+    }
+    tick();
+  })();
+
+  // Count-up KPIs on scroll into view
+  (function(){
+    var nums = document.querySelectorAll('.kpi-number');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          var el = entry.target;
+          var target = parseFloat(el.getAttribute('data-target'));
+          var suffix = el.getAttribute('data-suffix') || '';
+          var prefix = el.getAttribute('data-prefix') || '';
+          if (reduced || isNaN(target)){
+            el.textContent = prefix + (isNaN(target) ? '' : target) + suffix;
+            obs.unobserve(el);
+            return;
+          }
+          var start = null;
+          var duration = 900;
+          function step(ts){
+            if (!start) start = ts;
+            var progress = Math.min((ts - start) / duration, 1);
+            var current = (target * progress);
+            var display = target % 1 !== 0 ? current.toFixed(1) : Math.round(current);
+            el.textContent = prefix + display + suffix;
+            if (progress < 1){
+              requestAnimationFrame(step);
+            }
+          }
+          requestAnimationFrame(step);
+          obs.unobserve(el);
+        }
+      });
+    }, {threshold: 0.4});
+    nums.forEach(function(n){ obs.observe(n); });
+  })();
+
+  // Pipeline node tab switching
+  (function(){
+    var nodes = document.querySelectorAll('.pipeline-node');
+    var panels = document.querySelectorAll('.case-panel');
+    nodes.forEach(function(node){
+      node.addEventListener('click', function(){
+        nodes.forEach(function(n){ n.classList.remove('active'); });
+        panels.forEach(function(p){ p.classList.remove('active'); });
+        node.classList.add('active');
+        var idx = node.getAttribute('data-case');
+        document.querySelector('.case-panel[data-panel="' + idx + '"]').classList.add('active');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
